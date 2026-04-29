@@ -3,22 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>wlgang - AI 创作作品集</title>
+    <title>wlgang - AI Data Engineer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="grain-overlay"></div>
 
-    <header class="hero">
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">wlgang</a>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link">首页</a>
+            <a href="#projects" class="nav-link">项目</a>
+            <a href="#skills" class="nav-link">技能</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
         <div class="hero-content">
             <div class="glitch-wrapper">
                 <h1 class="glitch" data-text="wlgang">wlgang</h1>
             </div>
-            <p class="subtitle">算法工程师 <span class="separator">/</span> AI 创作者</p>
+            <p class="subtitle">算法工程师 <span class="separator">/</span> AI 数据架构师</p>
             <div class="terminal-line">
                 <span class="prompt">$</span>
-                <span class="command">exploring the intersection of code & creativity</span>
+                <span class="command">building high-quality training data for LLMs — across languages, scenarios & safety</span>
                 <span class="cursor">_</span>
+            </div>
+            <div class="hero-tags">
+                <span class="hero-tag">5 Languages</span>
+                <span class="hero-tag-dot"></span>
+                <span class="hero-tag">4 Scenarios</span>
+                <span class="hero-tag-dot"></span>
+                <span class="hero-tag">7 Tasks</span>
+                <span class="hero-tag-dot"></span>
+                <span class="hero-tag">SFT / DPO / Embedding</span>
             </div>
         </div>
         <div class="scroll-indicator">
@@ -26,26 +44,76 @@
         </div>
     </header>
 
-    <main class="gallery">
+    <section class="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">关于我</h2>
+                <p>专注于大模型训练数据工程，围绕多语种、多场景构建高质量 SFT 与 DPO 数据。通过知识蒸馏、拒绝采样、知识图谱等技术，为大语言模型提供覆盖中、英、法、阿、葡五大语种的训练数据，涵盖人设对话、客观题、通用问答、Embedding 等核心场景。</p>
+            </div>
+            <div class="about-keywords">
+                <span class="keyword">知识蒸馏</span>
+                <span class="keyword">拒绝采样(DPO)</span>
+                <span class="keyword">知识图谱</span>
+                <span class="keyword">SFT</span>
+                <span class="keyword">RLHF</span>
+                <span class="keyword">多语种 NLP</span>
+                <span class="keyword">数据质量评估</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="gallery" id="projects">
+        <h2 class="section-title gallery-title">核心项目</h2>
         <div class="gallery-grid" id="galleryGrid">
             <!-- 作品项目将通过 JavaScript 动态生成 -->
         </div>
     </main>
 
+    <section class="skills" id="skills">
+        <h2 class="section-title">技能矩阵</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3 class="skill-category-title">数据合成技术</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">知识蒸馏</span>
+                    <span class="skill-tag">拒绝采样</span>
+                    <span class="skill-tag">知识图谱</span>
+                    <span class="skill-tag">数据增强</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-category-title">模型与框架</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">SFT / DPO / RLHF</span>
+                    <span class="skill-tag">Embedding Models</span>
+                    <span class="skill-tag">Multi-lingual LLMs</span>
+                    <span class="skill-tag">Preference Learning</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-category-title">模型工程</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">vLLM / vLLM-Ascend</span>
+                    <span class="skill-tag">SWIFT</span>
+                    <span class="skill-tag">模型训练</span>
+                    <span class="skill-tag">推理部署</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-category-title">工程能力</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">数据流水线设计</span>
+                    <span class="skill-tag">质量评估体系</span>
+                    <span class="skill-tag">多语种 NLP</span>
+                    <span class="skill-tag">大规模数据处理</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer class="contact">
         <div class="contact-content">
-            <h2>联系方式</h2>
-            <div class="contact-links">
-                <a href="mailto:your@email.com" class="contact-link">
-                    <span class="link-icon">@</span>
-                    <span class="link-text">Email</span>
-                </a>
-                <a href="https://github.com/wlgang" class="contact-link" target="_blank">
-                    <span class="link-icon">&lt;/&gt;</span>
-                    <span class="link-text">GitHub</span>
-                </a>
-            </div>
-            <p class="copyright">&copy; 2026 wlgang. Built with algorithms & imagination.</p>
+            <p class="copyright">&copy; 2026 wlgang. Building the foundation for intelligent systems.</p>
         </div>
     </footer>
 

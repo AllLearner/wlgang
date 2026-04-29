@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目详情 - wlgang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">wlgang</a>
+        <div class="nav-links">
+            <a href="index.html#hero" class="nav-link">首页</a>
+            <a href="index.html#projects" class="nav-link">项目</a>
+            <a href="index.html#skills" class="nav-link">技能</a>
+        </div>
+    </nav>
+
+    <main class="detail-page" id="detailPage">
+        <div class="detail-hero">
+            <canvas id="detailCanvas"></canvas>
+            <div class="detail-hero-overlay">
+                <span class="detail-tag" id="detailTag"></span>
+                <h1 class="detail-title" id="detailTitle"></h1>
+            </div>
+        </div>
+        <div class="detail-body">
+            <p class="detail-desc" id="detailDesc"></p>
+            <div class="detail-section">
+                <h3 class="detail-section-title">技术栈</h3>
+                <div class="detail-tech" id="detailTech"></div>
+            </div>
+            <a href="index.html#projects" class="detail-back">← 返回项目列表</a>
+        </div>
+    </main>
+
+    <footer class="contact">
+        <div class="contact-content">
+            <p class="copyright">&copy; 2026 wlgang. Building the foundation for intelligent systems.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

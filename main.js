@@ -1,223 +1,375 @@
 const WORKS = [
   {
-    title: '流体神经网络',
-    desc: '基于 Stable Diffusion 生成的抽象流体艺术，模拟神经网络信号传递的视觉化表达。',
-    tag: 'diffusion',
-    tagLabel: 'Diffusion',
-    tech: ['Stable Diffusion', 'ControlNet', 'Python'],
-    year: '2026',
-    draw: flowNetwork,
+    id: 'sft',
+    title: '多语种 SFT 数据合成系统',
+    desc: '基于知识蒸馏技术，构建覆盖中英法阿葡五语种的通用 SFT 数据集，支持数理答题、文本翻译、常识推理等 7 大任务类型。',
+    tag: 'sft',
+    tagLabel: 'SFT',
+    tech: ['Knowledge Distillation', 'Multi-lingual NLP', 'Data Pipeline'],
+    year: '2025-2026',
+    draw: dataFlowNetwork,
   },
   {
-    title: '像素进化',
-    desc: '使用遗传算法驱动的像素艺术生成器，每一代都在进化出更复杂的图案。',
+    id: 'persona',
+    title: '场景化对话数据生成引擎',
+    desc: '针对人设对话场景，结合知识图谱与模板生成技术，产出高一致性、多轮次的角色扮演训练数据。',
     tag: 'generative',
     tagLabel: 'Generative',
-    tech: ['Genetic Algorithm', 'Canvas API', 'WebGL'],
+    tech: ['Knowledge Graph', 'Persona Modeling', 'Dialogue System'],
     year: '2025',
-    draw: pixelEvolution,
+    draw: personaGraph,
   },
   {
-    title: '语义星云',
-    desc: '将文本语义向量映射到三维空间，形成星云般的可视化效果。',
-    tag: 'nlp',
-    tagLabel: 'NLP',
-    tech: ['BERT', 'Three.js', 'D3.js'],
-    year: '2025',
-    draw: semanticNebula,
-  },
-  {
-    title: '对抗之舞',
-    desc: 'GAN 生成器与判别器博弈过程的实时可视化，展现 AI 创造力的涌现。',
-    tag: 'vision',
-    tagLabel: 'Vision',
-    tech: ['GAN', 'PyTorch', 'WebSocket'],
+    id: 'dpo',
+    title: 'DPO 偏好数据合成',
+    desc: '使用拒绝采样技术生成高质量 DPO 训练数据，通过对比学习提升模型对齐能力。',
+    tag: 'rlhf',
+    tagLabel: 'RLHF',
+    tech: ['Rejection Sampling', 'DPO', 'Preference Learning'],
     year: '2026',
-    draw: adversarialDance,
+    draw: preferenceWaves,
   },
   {
-    title: '分形梦境',
-    desc: '结合 Mandelbrot 集与 AI 风格迁移，生成无限缩放的梦幻分形图像。',
-    tag: 'generative',
-    tagLabel: 'Generative',
-    tech: ['Style Transfer', 'GLSL', 'Fractal Math'],
+    id: 'assessment',
+    title: '客观题自动生成系统',
+    desc: '自动化生成单选、多选、判断题等客观题数据，覆盖多学科知识领域，用于模型能力评估与训练。',
+    tag: 'assessment',
+    tagLabel: 'Assessment',
+    tech: ['Question Generation', 'Knowledge Base', 'Auto Evaluation'],
     year: '2025',
-    draw: fractalDream,
+    draw: questionMatrix,
   },
   {
-    title: '声纹肖像',
-    desc: '将语音特征转化为独特的视觉肖像，每个人的声音都有专属的 AI 画像。',
-    tag: 'vision',
-    tagLabel: 'Vision',
-    tech: ['Whisper', 'CLIP', 'Canvas'],
+    id: 'embedding',
+    title: 'Embedding 训练数据构建',
+    desc: '构建高质量文本对数据集，用于训练语义向量模型，支持跨语种检索与相似度计算。',
+    tag: 'embedding',
+    tagLabel: 'Embedding',
+    tech: ['Semantic Similarity', 'Cross-lingual', 'Contrastive Learning'],
+    year: '2025-2026',
+    draw: embeddingSpace,
+  },
+  {
+    id: 'safety',
+    title: '安全审核数据流水线',
+    desc: '合成覆盖多类风险场景的安全审核数据，用于训练内容安全分类与过滤模型。',
+    tag: 'safety',
+    tagLabel: 'Safety',
+    tech: ['Safety Classification', 'Risk Detection', 'Data Augmentation'],
     year: '2026',
-    draw: voicePortrait,
+    draw: safetyShield,
   },
 ];
 
 /* ===== CANVAS DRAWING FUNCTIONS ===== */
 
-function flowNetwork(ctx, w, h, t) {
+// 1. Multi-lingual SFT: text characters from 5 languages flowing through a pipeline
+function dataFlowNetwork(ctx, w, h, t) {
   ctx.fillStyle = '#0d0d18';
   ctx.fillRect(0, 0, w, h);
-  const nodes = [];
-  for (let i = 0; i < 30; i++) {
-    nodes.push({
-      x: (Math.sin(i * 1.7 + t * 0.3) * 0.4 + 0.5) * w,
-      y: (Math.cos(i * 2.3 + t * 0.2) * 0.4 + 0.5) * h,
-    });
-  }
-  for (let i = 0; i < nodes.length; i++) {
-    for (let j = i + 1; j < nodes.length; j++) {
-      const dx = nodes[i].x - nodes[j].x;
-      const dy = nodes[i].y - nodes[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 150) {
-        const alpha = (1 - dist / 150) * 0.4;
-        ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(nodes[i].x, nodes[i].y);
-        ctx.lineTo(nodes[j].x, nodes[j].y);
-        ctx.stroke();
-      }
+  const chars = ['中','英','法','ع','Pt','数','AI','文','理','知','问','答','翻','译','NLP'];
+  ctx.font = `${14}px "JetBrains Mono", monospace`;
+
+  // Pipeline lanes
+  const lanes = 5;
+  const laneH = h / (lanes + 1);
+  const langColors = [
+    'rgba(0, 240, 255, C)', // 中
+    'rgba(255, 184, 0, C)', // 英
+    'rgba(139, 92, 246, C)', // 法
+    'rgba(255, 45, 107, C)', // 阿
+    'rgba(100, 220, 100, C)', // 葡
+  ];
+
+  for (let lane = 0; lane < lanes; lane++) {
+    const y = laneH * (lane + 1);
+    // Lane line
+    ctx.strokeStyle = `rgba(255,255,255,0.04)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+
+    // Flowing characters
+    for (let i = 0; i < 8; i++) {
+      const speed = 40 + lane * 8;
+      const x = ((t * speed + i * 60 + lane * 30) % (w + 60)) - 30;
+      const charIdx = (lane * 3 + i) % chars.length;
+      const alpha = 0.3 + Math.sin(t * 2 + i + lane) * 0.15;
+      ctx.fillStyle = langColors[lane].replace('C', alpha.toString());
+      ctx.fillText(chars[charIdx], x, y + 5);
     }
   }
-  nodes.forEach((n, i) => {
-    const pulse = Math.sin(t * 2 + i) * 0.5 + 0.5;
-    const r = 3 + pulse * 3;
-    const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 3);
-    grad.addColorStop(0, `rgba(0, 240, 255, ${0.6 + pulse * 0.4})`);
-    grad.addColorStop(1, 'rgba(0, 240, 255, 0)');
-    ctx.fillStyle = grad;
+
+  // Central convergence arrow
+  const arrowX = w * 0.85;
+  ctx.strokeStyle = `rgba(0, 240, 255, ${0.3 + Math.sin(t * 2) * 0.1})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(arrowX, laneH);
+  ctx.lineTo(arrowX + 30, h / 2);
+  ctx.lineTo(arrowX, laneH * lanes);
+  ctx.stroke();
+}
+
+// 2. Persona dialogue: chat bubbles alternating with a central persona icon
+function personaGraph(ctx, w, h, t) {
+  ctx.fillStyle = '#0c0c14';
+  ctx.fillRect(0, 0, w, h);
+  const cx = w / 2;
+  const cy = h / 2;
+
+  // Central persona circle
+  const pr = 25 + Math.sin(t) * 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, pr, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 184, 0, 0.15)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 184, 0, 0.6)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Persona icon (simple head)
+  ctx.beginPath();
+  ctx.arc(cx, cy - 6, 10, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 184, 0, 0.5)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy + 16, 16, Math.PI + 0.3, Math.PI * 2 - 0.3);
+  ctx.fill();
+
+  // Chat bubbles
+  const bubbles = [
+    { side: -1, y: -50, text: '你好！', delay: 0 },
+    { side: 1, y: -15, text: 'Hello!', delay: 0.8 },
+    { side: -1, y: 20, text: 'Bonjour', delay: 1.6 },
+    { side: 1, y: 55, text: 'مرحبا', delay: 2.4 },
+  ];
+
+  ctx.font = '12px "Sora", sans-serif';
+  bubbles.forEach((b) => {
+    const phase = ((t * 0.5 + b.delay) % 4) / 4;
+    const alpha = Math.sin(phase * Math.PI) * 0.8;
+    if (alpha < 0.05) return;
+    const bx = cx + b.side * (80 + Math.sin(t * 0.5 + b.delay) * 5);
+    const by = cy + b.y;
+    const bw = 65;
+    const bh = 24;
+
+    ctx.fillStyle = b.side < 0
+      ? `rgba(0, 240, 255, ${alpha * 0.15})`
+      : `rgba(255, 184, 0, ${alpha * 0.15})`;
+    ctx.strokeStyle = b.side < 0
+      ? `rgba(0, 240, 255, ${alpha * 0.4})`
+      : `rgba(255, 184, 0, ${alpha * 0.4})`;
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(n.x, n.y, r * 3, 0, Math.PI * 2);
+    ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 8);
     ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = b.side < 0
+      ? `rgba(0, 240, 255, ${alpha})`
+      : `rgba(255, 184, 0, ${alpha})`;
+    ctx.textAlign = 'center';
+    ctx.fillText(b.text, bx, by + 4);
+  });
+  ctx.textAlign = 'start';
+}
+
+// 3. DPO preference: two curves with score markers showing chosen vs rejected
+function preferenceWaves(ctx, w, h, t) {
+  ctx.fillStyle = '#0f0a14';
+  ctx.fillRect(0, 0, w, h);
+
+  const curves = [
+    { label: 'Chosen', color: [0, 240, 255], yBase: h * 0.35, amp: 30 },
+    { label: 'Rejected', color: [255, 45, 107], yBase: h * 0.65, amp: 25 },
+  ];
+
+  ctx.font = '11px "JetBrains Mono", monospace';
+  curves.forEach((curve, idx) => {
+    // Curve line
+    ctx.beginPath();
+    ctx.moveTo(0, curve.yBase);
+    for (let x = 0; x <= w; x += 3) {
+      const y = curve.yBase +
+        Math.sin(x * 0.02 + t * 1.2 + idx * Math.PI) * curve.amp +
+        Math.sin(x * 0.04 + t * 0.8) * 10;
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = `rgba(${curve.color.join(',')}, 0.7)`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Score markers
+    for (let i = 0; i < 4; i++) {
+      const mx = w * (0.2 + i * 0.2);
+      const my = curve.yBase +
+        Math.sin(mx * 0.02 + t * 1.2 + idx * Math.PI) * curve.amp +
+        Math.sin(mx * 0.04 + t * 0.8) * 10;
+      const score = idx === 0 ? (0.75 + i * 0.05).toFixed(2) : (0.35 - i * 0.05).toFixed(2);
+
+      ctx.fillStyle = `rgba(${curve.color.join(',')}, 0.3)`;
+      ctx.beginPath();
+      ctx.arc(mx, my, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(${curve.color.join(',')}, 0.6)`;
+      ctx.fillText(score, mx - 12, my - 10);
+    }
+
+    // Label
+    ctx.fillStyle = `rgba(${curve.color.join(',')}, 0.8)`;
+    ctx.fillText(curve.label, 10, curve.yBase - 40);
   });
 }
 
-function pixelEvolution(ctx, w, h, t) {
-  ctx.fillStyle = '#0a0f0a';
-  ctx.fillRect(0, 0, w, h);
-  const size = 12;
-  const cols = Math.ceil(w / size);
-  const rows = Math.ceil(h / size);
-  for (let x = 0; x < cols; x++) {
-    for (let y = 0; y < rows; y++) {
-      const v = Math.sin(x * 0.3 + t) * Math.cos(y * 0.3 + t * 0.7) * 0.5 + 0.5;
-      if (v > 0.35) {
-        const hue = (v * 120 + t * 20) % 360;
-        ctx.fillStyle = `hsla(${hue}, 70%, 55%, ${v * 0.8})`;
-        ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-      }
-    }
-  }
-}
-
-function semanticNebula(ctx, w, h, t) {
-  ctx.fillStyle = 'rgba(10, 8, 20, 0.15)';
-  ctx.fillRect(0, 0, w, h);
-  for (let i = 0; i < 80; i++) {
-    const angle = t * 0.2 + i * 0.5;
-    const radius = 50 + Math.sin(i * 0.7 + t * 0.3) * 80;
-    const x = w / 2 + Math.cos(angle) * radius + Math.sin(i + t) * 30;
-    const y = h / 2 + Math.sin(angle) * radius * 0.7 + Math.cos(i * 1.3 + t) * 20;
-    const s = 2 + Math.sin(i + t) * 1.5;
-    const hue = (i * 4 + t * 15) % 360;
-    ctx.fillStyle = `hsla(${hue}, 80%, 65%, 0.6)`;
-    ctx.beginPath();
-    ctx.arc(x, y, s, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
-function adversarialDance(ctx, w, h, t) {
-  ctx.fillStyle = '#0f0a14';
-  ctx.fillRect(0, 0, w, h);
-  for (let i = 0; i < 2; i++) {
-    const color = i === 0 ? [0, 240, 255] : [255, 45, 107];
-    const offset = i === 0 ? 0 : Math.PI;
-    ctx.beginPath();
-    ctx.moveTo(0, h / 2);
-    for (let x = 0; x <= w; x += 2) {
-      const y = h / 2 +
-        Math.sin(x * 0.015 + t * 1.5 + offset) * 60 +
-        Math.sin(x * 0.03 + t * 2.2 + offset) * 30 +
-        Math.cos(x * 0.008 + t * 0.8) * 20;
-      ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = `rgba(${color.join(',')}, 0.7)`;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.lineTo(w, h);
-    ctx.lineTo(0, h);
-    ctx.closePath();
-    ctx.fillStyle = `rgba(${color.join(',')}, 0.05)`;
-    ctx.fill();
-  }
-}
-
-function fractalDream(ctx, w, h, t) {
+// 4. Question matrix: multiple choice options with A/B/C/D labels and check marks
+function questionMatrix(ctx, w, h, t) {
   ctx.fillStyle = '#0a0a12';
   ctx.fillRect(0, 0, w, h);
-  const cx = -0.7 + Math.sin(t * 0.1) * 0.05;
-  const cy = 0.27 + Math.cos(t * 0.13) * 0.03;
-  const zoom = 2.5;
-  const imgData = ctx.createImageData(w, h);
-  const step = 3;
-  for (let px = 0; px < w; px += step) {
-    for (let py = 0; py < h; py += step) {
-      let zx = (px - w / 2) / (w / zoom);
-      let zy = (py - h / 2) / (h / zoom);
-      let iter = 0;
-      const maxIter = 40;
-      while (zx * zx + zy * zy < 4 && iter < maxIter) {
-        const tmp = zx * zx - zy * zy + cx;
-        zy = 2 * zx * zy + cy;
-        zx = tmp;
-        iter++;
-      }
-      if (iter < maxIter) {
-        const hue = (iter * 8 + t * 30) % 360;
-        const l = 40 + iter * 1.2;
-        const rgb = hslToRgb(hue / 360, 0.8, Math.min(l, 70) / 100);
-        for (let dx = 0; dx < step && px + dx < w; dx++) {
-          for (let dy = 0; dy < step && py + dy < h; dy++) {
-            const idx = ((py + dy) * w + (px + dx)) * 4;
-            imgData.data[idx] = rgb[0];
-            imgData.data[idx + 1] = rgb[1];
-            imgData.data[idx + 2] = rgb[2];
-            imgData.data[idx + 3] = 255;
-          }
-        }
-      }
+
+  const options = ['A', 'B', 'C', 'D'];
+  const optH = h / 5;
+  const optW = w * 0.7;
+  const startX = w * 0.15;
+  const startY = optH * 0.8;
+
+  ctx.font = 'bold 16px "JetBrains Mono", monospace';
+
+  options.forEach((opt, i) => {
+    const y = startY + i * optH;
+    const phase = (t * 0.5 + i * 0.5) % 4;
+    const isActive = Math.floor(phase) === i;
+    const alpha = isActive ? 0.6 + Math.sin(t * 3) * 0.2 : 0.2;
+
+    // Option box
+    ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+    ctx.fillStyle = `rgba(139, 92, 246, ${alpha * 0.15})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(startX, y, optW, optH * 0.7, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // Option label
+    ctx.fillStyle = `rgba(139, 92, 246, ${alpha + 0.3})`;
+    ctx.fillText(opt, startX + 15, y + optH * 0.45);
+
+    // Check mark for active option
+    if (isActive && Math.sin(t * 3) > 0) {
+      ctx.strokeStyle = `rgba(0, 240, 255, ${0.8})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(startX + optW - 30, y + optH * 0.3);
+      ctx.lineTo(startX + optW - 22, y + optH * 0.45);
+      ctx.lineTo(startX + optW - 12, y + optH * 0.2);
+      ctx.stroke();
     }
-  }
-  ctx.putImageData(imgData, 0, 0);
+  });
 }
 
-function voicePortrait(ctx, w, h, t) {
-  ctx.fillStyle = '#100a14';
+// 5. Embedding space: vector points clustering, similar ones close, different ones far
+function embeddingSpace(ctx, w, h, t) {
+  ctx.fillStyle = '#081018';
   ctx.fillRect(0, 0, w, h);
-  const rings = 8;
-  for (let r = rings; r >= 1; r--) {
-    const radius = (r / rings) * Math.min(w, h) * 0.4;
-    const points = 60;
+
+  // Define 3 clusters
+  const clusters = [
+    { cx: w * 0.3, cy: h * 0.4, color: [0, 240, 255], count: 20 },
+    { cx: w * 0.65, cy: h * 0.35, color: [255, 184, 0], count: 18 },
+    { cx: w * 0.5, cy: h * 0.7, color: [139, 92, 246], count: 16 },
+  ];
+
+  clusters.forEach((cluster, ci) => {
+    for (let i = 0; i < cluster.count; i++) {
+      const angle = (i / cluster.count) * Math.PI * 2 + t * 0.3;
+      const spread = 40 + Math.sin(t + i + ci) * 15;
+      const x = cluster.cx + Math.cos(angle + i * 0.5) * spread;
+      const y = cluster.cy + Math.sin(angle + i * 0.5) * spread;
+      const s = 3 + Math.sin(t * 2 + i) * 1.5;
+
+      // Point
+      ctx.fillStyle = `rgba(${cluster.color.join(',')}, ${0.4 + Math.sin(t + i) * 0.2})`;
+      ctx.beginPath();
+      ctx.arc(x, y, s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Connection to cluster center (sparse)
+      if (i % 4 === 0) {
+        ctx.strokeStyle = `rgba(${cluster.color.join(',')}, 0.1)`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cluster.cx, cluster.cy);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+    }
+
+    // Cluster center
+    ctx.fillStyle = `rgba(${cluster.color.join(',')}, 0.3)`;
     ctx.beginPath();
-    for (let i = 0; i <= points; i++) {
-      const angle = (i / points) * Math.PI * 2;
-      const noise = Math.sin(angle * 3 + t + r) * 15 + Math.sin(angle * 7 + t * 1.5) * 8;
-      const x = w / 2 + Math.cos(angle) * (radius + noise);
-      const y = h / 2 + Math.sin(angle) * (radius + noise);
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    ctx.arc(cluster.cx, cluster.cy, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = `rgba(${cluster.color.join(',')}, 0.6)`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+}
+
+// 6. Safety shield: scanning lines filtering dangerous content
+function safetyShield(ctx, w, h, t) {
+  ctx.fillStyle = '#140a10';
+  ctx.fillRect(0, 0, w, h);
+  const cx = w / 2;
+  const cy = h / 2;
+
+  // Shield hexagon layers
+  for (let i = 0; i < 4; i++) {
+    const radius = 35 + i * 20 + Math.sin(t * 1.5 + i) * 3;
+    ctx.beginPath();
+    for (let j = 0; j <= 6; j++) {
+      const angle = (j / 6) * Math.PI * 2 + Math.PI / 6;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.closePath();
-    const hue = (r * 40 + t * 20) % 360;
-    ctx.strokeStyle = `hsla(${hue}, 70%, 60%, 0.6)`;
+    ctx.strokeStyle = `rgba(255, 45, 107, ${0.15 + i * 0.08})`;
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = `hsla(${hue}, 70%, 50%, 0.04)`;
-    ctx.fill();
+  }
+
+  // Scanning line
+  const scanY = ((t * 60) % (h + 40)) - 20;
+  const grad = ctx.createLinearGradient(0, scanY - 15, 0, scanY + 15);
+  grad.addColorStop(0, 'rgba(0, 240, 255, 0)');
+  grad.addColorStop(0.5, 'rgba(0, 240, 255, 0.4)');
+  grad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, scanY - 15, w, 30);
+
+  // Filtered "danger" markers
+  for (let i = 0; i < 6; i++) {
+    const mx = w * (0.15 + i * 0.14);
+    const my = h * (0.2 + (i % 3) * 0.3);
+    const dist = Math.abs(scanY - my);
+    if (dist < 50) {
+      const alpha = (1 - dist / 50) * 0.6;
+      ctx.strokeStyle = `rgba(255, 45, 107, ${alpha})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(mx - 6, my - 6);
+      ctx.lineTo(mx + 6, my + 6);
+      ctx.moveTo(mx + 6, my - 6);
+      ctx.lineTo(mx - 6, my + 6);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(255, 45, 107, 0.15)';
+      ctx.fillRect(mx - 4, my - 4, 8, 8);
+    }
   }
 }
 
@@ -246,6 +398,7 @@ function hslToRgb(h, s, l) {
 
 function buildGallery() {
   const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
   WORKS.forEach((work, i) => {
     const item = document.createElement('div');
     item.className = 'gallery-item';
@@ -265,58 +418,46 @@ function buildGallery() {
         </div>
       </div>
     `;
-    item.addEventListener('click', () => openLightbox(i));
+    item.addEventListener('click', () => {
+      window.location.href = `project-detail.html?id=${work.id}`;
+    });
     grid.appendChild(item);
   });
 }
 
-/* ===== LIGHTBOX ===== */
+/* ===== DETAIL PAGE ===== */
 
-let lightboxEl = null;
+function initDetailPage() {
+  const page = document.getElementById('detailPage');
+  if (!page) return;
 
-function createLightbox() {
-  lightboxEl = document.createElement('div');
-  lightboxEl.className = 'lightbox';
-  lightboxEl.innerHTML = `
-    <button class="lightbox-close" aria-label="关闭">&times;</button>
-    <div class="lightbox-content">
-      <div class="lightbox-visual"><canvas id="lightboxCanvas"></canvas></div>
-      <div class="lightbox-info">
-        <h3 class="lightbox-title"></h3>
-        <p class="lightbox-desc"></p>
-        <div class="lightbox-tech"></div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(lightboxEl);
-  lightboxEl.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-  lightboxEl.addEventListener('click', (e) => {
-    if (e.target === lightboxEl) closeLightbox();
-  });
-}
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const work = WORKS.find(w => w.id === id);
 
-let activeLightboxIndex = -1;
+  if (!work) {
+    window.location.href = 'projects.html';
+    return;
+  }
 
-function openLightbox(index) {
-  const work = WORKS[index];
-  activeLightboxIndex = index;
-  lightboxEl.querySelector('.lightbox-title').textContent = work.title;
-  lightboxEl.querySelector('.lightbox-desc').textContent = work.desc;
-  lightboxEl.querySelector('.lightbox-tech').innerHTML =
+  document.title = `${work.title} - wlgang`;
+  document.getElementById('detailTitle').textContent = work.title;
+  document.getElementById('detailDesc').textContent = work.desc;
+
+  const tagEl = document.getElementById('detailTag');
+  tagEl.textContent = work.tagLabel;
+  tagEl.className = `detail-tag tag-${work.tag}`;
+
+  document.getElementById('detailTech').innerHTML =
     work.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
-  lightboxEl.classList.add('active');
-  document.body.style.overflow = 'hidden';
+
+  const canvas = document.getElementById('detailCanvas');
+  if (canvas) {
+    activeDetailWork = work;
+  }
 }
 
-function closeLightbox() {
-  lightboxEl.classList.remove('active');
-  activeLightboxIndex = -1;
-  document.body.style.overflow = '';
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox();
-});
+let activeDetailWork = null;
 
 /* ===== ANIMATION LOOP ===== */
 
@@ -336,6 +477,7 @@ function resizeCanvas(canvas) {
 
 function animate() {
   const t = performance.now() / 1000;
+
   document.querySelectorAll('.gallery-item canvas').forEach((canvas) => {
     const idx = parseInt(canvas.dataset.index);
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -347,15 +489,15 @@ function animate() {
     WORKS[idx].draw(ctx, w, h, t);
   });
 
-  if (activeLightboxIndex >= 0) {
-    const lbCanvas = document.getElementById('lightboxCanvas');
-    if (lbCanvas) {
-      const rect = lbCanvas.parentElement.getBoundingClientRect();
-      if (!canvasMap.has(lbCanvas) || canvasMap.get(lbCanvas).w !== rect.width) {
-        canvasMap.set(lbCanvas, resizeCanvas(lbCanvas));
+  if (activeDetailWork) {
+    const dc = document.getElementById('detailCanvas');
+    if (dc) {
+      const rect = dc.parentElement.getBoundingClientRect();
+      if (!canvasMap.has(dc) || canvasMap.get(dc).w !== rect.width) {
+        canvasMap.set(dc, resizeCanvas(dc));
       }
-      const { w, h, ctx } = canvasMap.get(lbCanvas);
-      WORKS[activeLightboxIndex].draw(ctx, w, h, t);
+      const { w, h, ctx } = canvasMap.get(dc);
+      activeDetailWork.draw(ctx, w, h, t);
     }
   }
 
@@ -383,7 +525,7 @@ function setupScrollReveal() {
 /* ===== INIT ===== */
 
 buildGallery();
-createLightbox();
+initDetailPage();
 setupScrollReveal();
 requestAnimationFrame(animate);
 
